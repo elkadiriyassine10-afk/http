@@ -1,0 +1,226 @@
+
+
+📌 **index.html**
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nom de l'entreprise — Accueil</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#">Ma Société</a>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+        <div class="lang-switch">
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Solutions digitales pour votre entreprise</h1>
+        <p>Design, développement et support — nous concrétisons vos idées.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#contact">Contactez-nous</a>
+          <a class="btn outline" href="#services">Nos services</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="device-mock"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title">Nos Services</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">💡</div>
+          <h3>Conseil & Stratégie</h3>
+          <p>Audit, stratégie digitale, et feuille de route pour croître efficacement.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>Développement Web</h3>
+          <p>Sites vitrines, e‑commerce et webapps performantes.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎨</div>
+          <h3>Design & Branding</h3>
+          <p>Identité visuelle, logos, et expériences utilisateur mémorables.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section alt" id="about">
+    <div class="container about-inner">
+      <div class="about-media"></div>
+      <div class="about-text">
+        <h2>À propos de nous</h2>
+        <p>Entreprise locale avec une équipe dédiée — nous valorisons qualité et proximité.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2>Contactez-nous</h2>
+      <form id="contactForm" class="contact-form">
+        <label for="name">Nom</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Envoyer</button>
+          <button type="reset" class="btn ghost">Réinitialiser</button>
+        </div>
+        <p id="formFeedback" class="form-feedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Ma Société — Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
+```
+
+---
+
+📌 **css/styles.css**
+```css
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f1724;
+  color: #e6eef8;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.6);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.hero {
+  padding: 4rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #1fb6ff;
+  color: #fff;
+}
+
+.btn.outline {
+  border: 1px solid #1fb6ff;
+  color: #1fb6ff;
+  background: transparent;
+}
+
+.section {
+  padding: 3rem 0;
+}
+
+.cards {
+  display: flex;
+  gap: 1rem;
+}
+
+.card {
+  background: #0b1220;
+  padding: 1rem;
+  border-radius: 8px;
+  flex: 1;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.footer {
+  padding: 1rem;
+  background: rgba(0,0,0,0.8);
+  text-align: center;
+}
+```
+
+---
+
+📌 **js/scripts.js**
+```javascript
+document.addEventListener('DOMContentLoaded', () => {
+  // Afficher l'année automatiquement
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Menu toggle (mobile)
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+  });
+
+  // Formulaire simple
+  const form = document.getElementById('contactForm');
+  const feedback = document.getElementById('formFeedback');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    feedback.textContent = "Message envoyé — merci !";
+    form.reset();
+    setTimeout(() => feedback.textContent = "", 3000);
+  });
+});
+```
